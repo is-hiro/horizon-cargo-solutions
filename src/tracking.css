@@ -1,0 +1,312 @@
+.scene.tech {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4vw;
+  align-items: center;
+  min-height: 92svh;
+  padding: calc(var(--header) + 3vw) var(--edge) clamp(120px, 11vw, 220px);
+  background:
+    linear-gradient(105deg, #003a7aad, transparent 70%),
+    #087fcf url(/sky.webp) center / cover;
+}
+.tech .stack {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 100%;
+  transform: translateY(70%);
+  pointer-events: none;
+  z-index: -1;
+}
+.track-copy > p {
+  display: flex;
+  gap: 1.1em;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: clamp(10px, 0.75vw, 13px);
+  font-weight: 600;
+}
+.track-copy > p::after {
+  content: '';
+  width: 4em;
+  height: 1px;
+  background: currentColor;
+}
+.track-copy h2 {
+  position: static;
+  text-align: left;
+  font-size: clamp(42px, 4.65vw, 88px);
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  font-weight: 630;
+  margin: 0.4em 0 0.52em;
+}
+.metrics {
+  display: flex;
+  align-items: start;
+  margin-top: clamp(28px, 3.8vw, 72px);
+  font-size: clamp(11px, 0.87vw, 16px);
+  line-height: 1.2;
+}
+.metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding-right: 1.25vw;
+}
+.metrics div + div {
+  border-left: 1px solid #ffffff66;
+  padding-left: 1.25vw;
+}
+.metrics dd {
+  font-size: clamp(20px, 1.8vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.track-visual {
+  min-width: 0;
+  display: grid;
+  align-items: start;
+}
+.pacific,
+.ticket {
+  border: 1px solid #ffffff85;
+  border-radius: clamp(15px, 1.25vw, 24px);
+  background: #024781ad;
+  backdrop-filter: blur(7px);
+}
+.pacific {
+  position: relative;
+  transform: perspective(105vw) rotateY(-12deg) rotateZ(-5deg);
+  overflow: hidden;
+  width: 98%;
+}
+.pacific > svg {
+  width: 100%;
+  display: block;
+}
+.pacific strong,
+.pacific > span:not([aria-hidden]) {
+  font-size: clamp(10px, 0.88vw, 16px);
+  font-weight: 550;
+  position: absolute;
+  background: #064677e6;
+  padding: 0.5em 0.9em;
+  border-radius: 0.65em;
+}
+.pacific strong {
+  top: 6%;
+  left: 4%;
+  text-transform: uppercase;
+  font-size: clamp(9px, 0.72vw, 13px);
+  letter-spacing: 0.1em;
+}
+.pacific > span:not([aria-hidden]) {
+  left: 20.75%;
+  top: 41%;
+  border: 1px solid #ffffff80;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+}
+.pacific > span:not([aria-hidden]):last-child {
+  left: 80.75%;
+  top: 31%;
+}
+.sonar {
+  animation: ping 2.4s infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes ping {
+  from {
+    transform: scale(0.62);
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+.ticket {
+  position: relative;
+  justify-self: center;
+  width: min(100%, max(68%, 368px));
+  margin-top: -9%;
+  font-size: clamp(12px, 0.95vw, 17px);
+  padding: 1.35em 1.5em;
+}
+.ticket > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 560;
+}
+.ticket b {
+  font-size: 0.88em;
+  font-weight: 560;
+  background: #05615c;
+  border: 1px solid #9deee091;
+  padding: 0.28em 0.8em;
+  border-radius: 2em;
+}
+.ticket ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 1.35em -4% 1.1em;
+  font-size: 0.92em;
+  list-style: none;
+  text-align: center;
+}
+.ticket ol:before {
+  content: '';
+  position: absolute;
+  top: 0.36em;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: #fffa;
+  z-index: -1;
+}
+.ticket li:before {
+  content: '';
+  display: block;
+  width: 0.75em;
+  height: 0.75em;
+  box-sizing: border-box;
+  border: 1px solid white;
+  margin: 0 auto 0.65em;
+  border-radius: 50%;
+  background: #125183;
+}
+.ticket li.passed:before {
+  background: #87f6d5;
+}
+.ticket small {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.92em;
+  color: #e5f4ff;
+}
+.ticket > div:last-child {
+  border-top: 1px solid #ffffff52;
+  padding-top: 0.85em;
+  font-size: 0.92em;
+}
+.lookup {
+  margin: auto;
+  padding: 36px 28px;
+  border: none;
+  border-radius: 24px;
+  width: min(92vw, 450px);
+  color: var(--ink);
+}
+.lookup::backdrop {
+  background: #00295299;
+  backdrop-filter: blur(8px);
+}
+.lookup h3 {
+  font-size: 26px;
+  letter-spacing: -0.05em;
+}
+.lookup p {
+  margin: 1em 0;
+  line-height: 1.5;
+}
+.lookup .dismiss {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+}
+.sample {
+  padding: 10px;
+  background: #def0ff;
+  border-radius: 12px;
+  margin: 0 6px 16px 0;
+}
+.lookup input {
+  display: block;
+  width: 100%;
+  border: 1px solid #9faabc;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 8px;
+}
+.lookup .action {
+  background: var(--ink);
+  color: white;
+}
+.lookup [role='alert'] {
+  color: #a23400;
+}
+
+@media (max-width: 850px) {
+  .scene.tech {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(30px, 7vw, 46px);
+    padding-block: calc(var(--header) + 20px) clamp(85px, 18vw, 140px);
+    align-content: center;
+    min-height: 90svh;
+  }
+  .track-copy,
+  .track-visual {
+    width: min(100%, 600px);
+    justify-self: center;
+  }
+  .track-copy h2 {
+    font-size: clamp(34px, 6.6vw, 46px);
+  }
+  .metrics {
+    justify-content: space-between;
+  }
+  .metrics div {
+    padding: 0;
+  }
+  .metrics div + div {
+    padding-left: 5vw;
+  }
+  .pacific {
+    transform: perspective(160vw) rotateY(-8deg) rotateZ(-4deg);
+    width: 99%;
+  }
+  .ticket {
+    width: min(100%, 400px);
+    padding: 1.1em;
+  }
+  .tech .stack {
+    width: max(100%, 520px);
+    transform: translateY(64%);
+  }
+}
+@media (min-width: 560px) and (max-width: 850px) {
+  .track-copy {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .track-copy > p,
+  .track-copy .metrics {
+    grid-column: 1/-1;
+  }
+  .metrics {
+    margin-top: 4px;
+    justify-content: start;
+    gap: 4vw;
+  }
+}
+@media (max-width: 480px) {
+  .pacific strong {
+    display: none;
+  }
+  .lookup h3 {
+    font-size: 22px;
+  }
+  .lookup {
+    padding-inline: 20px;
+  }
+  .pacific > span:not([aria-hidden]) {
+    padding: 0.35em 0.6em;
+  }
+}

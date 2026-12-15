@@ -1,0 +1,6 @@
+node_modules
+dist
+.refs
+artifacts
+*.zip
+test-results

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Horizon — Cargo Solutions</title>
+    <meta
+      name="description"
+      content="Explore freight options by road, sea, air and rail, estimate costs and track a sample shipment with Horizon."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" as="image" href="/sky.webp" />
+    <link rel="preload" as="image" href="/lift.webp" />
+    <link rel="preload" as="image" href="/cloud3.webp" />
+    <style>
+      /* Cover the first paint, even before React mounts. */
+      .cloud-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        pointer-events: none;
+        overflow: hidden;
+        animation: intro-remove 1ms 5s forwards;
+      }
+      .cloud-intro::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 45% 44%, #f5faff, #b2cfe7);
+      }
+      .cloud-intro img {
+        position: absolute;
+        translate: -50% -50%;
+        height: auto;
+        mask-image:
+          linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+          linear-gradient(transparent, black 10%, black 90%, transparent);
+        mask-composite: intersect;
+      }
+      .cloud-intro img:nth-child(1) {
+        width: max(134vw, 180svh);
+        left: 54%;
+        top: 33%;
+        --drift: translate3d(18vw, -42svh, 0) rotate(6deg);
+        --duration: 1.55s;
+      }
+      .cloud-intro img:nth-child(2) {
+        width: max(94vw, 113svh);
+        left: 14%;
+        top: 38%;
+        --drift: translate3d(min(-52vw, -60svh), -24svh, 0) rotate(-10deg);
+        --duration: 1.85s;
+      }
+      .cloud-intro img:nth-child(3) {
+        width: max(122vw, 153svh);
+        left: 88%;
+        top: 48%;
+        --drift: translate3d(max(63vw, 76svh), -13svh, 0) rotate(12deg);
+        --duration: 1.7s;
+      }
+      .cloud-intro img:nth-child(4) {
+        width: max(151vw, 211svh);
+        left: 44%;
+        top: 76%;
+        --drift: translate3d(-19vw, 55svh, 0) rotate(-8deg);
+        --duration: 1.4s;
+      }
+      .cloud-intro[data-ready] {
+        animation-name: intro-finish;
+        animation-delay: 1.9s;
+      }
+      .cloud-intro[data-ready]::before {
+        animation: intro-clear 850ms ease-in-out both;
+      }
+      .cloud-intro[data-ready] img {
+        animation: intro-drift var(--duration) cubic-bezier(.36,.02,.22,1) both;
+      }
+      @keyframes intro-drift {
+        0% { transform: none; opacity: 1; }
+        37% { opacity: .98; }
+        100% { transform: var(--drift) scale(1.19); opacity: 0; }
+      }
+      @keyframes intro-clear {
+        to { opacity: 0; }
+      }
+      @keyframes intro-finish {
+        to { visibility: hidden; }
+      }
+      @keyframes intro-remove {
+        to { visibility: hidden; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cloud-intro {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body style="margin: 0">
+    <div class="cloud-intro" aria-hidden="true">
+      <img src="/cloud3.webp" alt="" />
+      <img src="/cloud2.webp" alt="" />
+      <img src="/cloud1.webp" alt="" />
+      <img src="/cloud4.webp" alt="" />
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

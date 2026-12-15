@@ -1,0 +1,112 @@
+main {
+  background: #438dcb;
+}
+main > section {
+  background: linear-gradient(#438dcb, #71abe0 50%);
+}
+main > section > .scene {
+  /* Limit feathering to the empty space above the first content row. */
+  mask-image: linear-gradient(
+    transparent, black var(--header), black calc(100% - 44px), transparent
+  );
+}
+main > #contact > .scene {
+  mask-image: linear-gradient(transparent, black var(--header));
+}
+main > #home > .scene {
+  mask-image: linear-gradient(black calc(100% - 44px), transparent);
+}
+.flight-clouds {
+  --approach: 0;
+  --exit: 0;
+  --density: 1;
+  position: relative;
+  height: 100svh;
+  pointer-events: none;
+  background: linear-gradient(#71abe0, #dcebf8 15%, #438dcb);
+}
+.flight-clouds::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--header));
+  z-index: 1;
+  opacity: min(1, calc(2 * var(--density)));
+  mask-image: linear-gradient(transparent 65%, black 87%, transparent);
+  background: url(/cloud4.webp) center calc(100% + min(8vw, 7svh)) / max(115vw, 145svh)
+      auto no-repeat;
+}
+.cloud-viewport {
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  isolation: isolate;
+  background: linear-gradient(160deg, #d6e8f9, #eaf3fb 54%, #bdd5ed);
+  mask-image: linear-gradient(transparent, black 12%, black 79%, transparent);
+  opacity: var(--density);
+  transition: opacity 160ms ease-out;
+}
+.cloud-viewport img {
+  position: absolute;
+  height: auto;
+  translate: -50% -50%;
+  mask-image:
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+    linear-gradient(transparent, black 14%, black 83%, transparent);
+  mask-composite: intersect;
+  transform: translate3d(
+    calc(var(--exit) * var(--pan)),
+    calc(var(--approach) * var(--rise) - var(--exit) * var(--departure)),
+    0
+  );
+  transition: transform 230ms cubic-bezier(0.18, 0.66, 0.28, 1);
+}
+.cloud-viewport img:nth-child(1) {
+  top: 48%;
+  left: 50%;
+  width: max(154vw, 184svh);
+  --rise: 10svh;
+  --departure: 7svh;
+  --pan: 4vw;
+}
+.cloud-viewport img:nth-child(2) {
+  top: 25%;
+  left: 57%;
+  width: max(154vw, 203svh);
+  --rise: 18svh;
+  --departure: 45svh;
+  --pan: -13vw;
+}
+.cloud-viewport img:nth-child(3) {
+  top: 50%;
+  left: 12%;
+  width: max(85vw, 98svh);
+  --rise: 27svh;
+  --departure: 55svh;
+  --pan: -21vw;
+}
+.cloud-viewport img:nth-child(4) {
+  top: 75%;
+  left: 61%;
+  width: max(140vw, 192svh);
+  --rise: 35svh;
+  --departure: 35svh;
+  --pan: 22vw;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight-clouds {
+    height: 28svh;
+  }
+  .flight-clouds::before {
+    inset: 0;
+  }
+  .cloud-viewport {
+    position: relative;
+    height: 100%;
+    opacity: 1;
+    transition: none;
+  }
+  .cloud-viewport img {
+    transform: none;
+    transition: none;
+  }
+}

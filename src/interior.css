@@ -1,0 +1,823 @@
+.scene.hc {
+  --pad: clamp(16px, 1.65vw, 24px);
+  min-height: 92svh;
+  --r: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--pad);
+  padding: calc(var(--header) + 24px) max(var(--edge), (100vw - 1380px) / 2)
+    clamp(48px, 6svh, 80px);
+  background: #127ccb;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.36;
+  letter-spacing: -0.025em;
+}
+.hc .hc-bg,
+.hc::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.hc::before {
+  content: '';
+  background: linear-gradient(110deg, #003a727a, transparent 56%);
+  z-index: -1;
+}
+.hc h2,
+.hc h3,
+.hc-modal h3 {
+  font-size: clamp(36px, 3.65vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.062em;
+  font-weight: 610;
+}
+.hc-copy {
+  max-width: 53%;
+}
+.hc-copy > p:not(.hc-label),
+.hc-contact-copy > p:not(.hc-label) {
+  margin-top: 1em;
+  max-width: 27em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.hc-label {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 1.4em;
+}
+.hc-label::after {
+  content: '';
+  height: 1px;
+  width: 4.8em;
+  background: currentColor;
+}
+.hc h3,
+.hc-modal h3 {
+  font-size: clamp(21px, 1.65vw, 27px);
+  letter-spacing: -0.046em;
+  line-height: 1.06;
+}
+.hc button,
+.hc-modal button {
+  cursor: pointer;
+  text-align: left;
+}
+.hc a,
+.hc-modal a {
+  text-decoration: none;
+}
+:is(.hc, .hc-modal) .hc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: flex-start;
+  gap: 1.55em;
+  background: white;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.026em;
+  border-radius: 999px;
+  padding: 5px 5px 5px 18px;
+  min-height: 44px;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+.hc-copy .hc-pill {
+  margin-top: 1.7em;
+}
+:is(.hc, .hc-modal) .hc-pill:hover {
+  background: var(--ink);
+  color: white;
+}
+:is(.hc, .hc-modal) .hc-pill svg {
+  background: var(--ink);
+  color: white;
+  border-radius: 100%;
+  width: 2.3em;
+  height: 2.3em;
+  padding: 0.7em;
+}
+.hc button svg,
+.hc-pill svg {
+  transition: transform 0.24s;
+  flex-shrink: 0;
+}
+.hc button:hover svg,
+.hc-pill:hover svg {
+  transform: rotate(45deg);
+}
+.hc-stats {
+  display: flex;
+}
+.hc-stats span {
+  padding: 0 1.42em;
+  font-size: 0.9em;
+  border-left: 1px solid #ffffff85;
+}
+.hc-stats span:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.hc-stats span:last-child {
+  padding-right: 0;
+}
+.hc-stats b {
+  display: block;
+  font-size: 2em;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+/* Services */
+#services .hc::before {
+  background: linear-gradient(168deg, #003a7699, #004b89a6 62%, #00569ab8);
+}
+.hc-intro,
+.hc-custom {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.3vw, 36px);
+  width: 100%;
+}
+.hc-intro {
+  margin-bottom: 12px;
+}
+.hc-intro p {
+  max-width: 23em;
+  padding-left: 2em;
+  border-left: 1px solid #fff7;
+  text-wrap: pretty;
+}
+.hc-offers,
+.hc-industries {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.25vw, 18px);
+}
+.hc-offers button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background: #06477a;
+  border-radius: var(--r);
+  border: 1px solid #ffffff66;
+  padding: clamp(14px, 1.4vw, 22px);
+  aspect-ratio: 1.34;
+}
+.hc-offers img,
+.hc-offers button::before {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  transition: transform 500ms;
+}
+.hc-offers button::before {
+  content: '';
+  background: linear-gradient(transparent 40%, #03192cde);
+  z-index: -1;
+}
+.hc-offers button:hover img {
+  transform: scale(1.05);
+}
+.hc-offers strong,
+.hc-industries span {
+  font-size: clamp(16px, 1.35vw, 22px);
+  font-weight: 580;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.hc-extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: clamp(20px, 3vw, 50px);
+}
+.hc-extras button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.hc-extras svg {
+  width: 15px;
+}
+.hc-custom {
+  padding: 16px clamp(18px, 2vw, 30px);
+  border: 1px solid #ffffff5e;
+  background: #00396995;
+  backdrop-filter: blur(16px);
+  border-radius: var(--r);
+}
+.hc-custom .hc-pill {
+  margin-left: auto;
+}
+.hc-custom p {
+  font-size: 14px;
+}
+
+/* Business routes */
+#solutions .hc {
+  justify-content: space-between;
+}
+#solutions .hc-bg {
+  object-position: 70% 53%;
+}
+#solutions .hc::before {
+  background:
+    linear-gradient(90deg, #003665a8, transparent 53%),
+    linear-gradient(transparent 66%, #022c55d9);
+}
+#solutions .hc-copy {
+  margin-block: auto;
+  max-width: 41%;
+}
+#solutions h2 {
+  max-width: 8em;
+}
+.hc-industries {
+  gap: 0;
+  border-block: 1px solid #ffffff75;
+}
+.hc-industries button {
+  display: grid;
+  column-gap: 4px;
+  row-gap: 6px;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  padding: 18px 1.3vw;
+  transition: background 220ms;
+}
+.hc-industries button:hover {
+  background: #ffffff19;
+}
+.hc-industries button + button {
+  border-left: 1px solid #ffffff75;
+}
+.hc-industries span {
+  font-size: clamp(14px, 1.22vw, 19px);
+}
+.hc-industries small {
+  color: #e4f4ff;
+  font-size: 13px;
+}
+.hc-industries svg {
+  grid-area: 1 / 2 / span 2;
+  width: 17px;
+}
+
+/* Company and careers */
+#about .hc-bg {
+  object-position: center bottom;
+}
+#about .hc::before {
+  background:
+    linear-gradient(105deg, #00305ec7, transparent 67%),
+    linear-gradient(0deg, #00162ab0, transparent 35%);
+}
+#about .hc-copy {
+  margin-bottom: auto;
+}
+#about .hc-stats {
+  font-size: clamp(14px, 1.1vw, 18px);
+}
+#careers .hc-bg {
+  object-position: center 26%;
+}
+#careers .hc::before {
+  background: linear-gradient(90deg, #003c75ac, transparent 63%);
+}
+.hc-jobs {
+  width: min(45%, 550px);
+  margin-top: clamp(12px, 1.5vw, 30px);
+}
+.hc-jobs .hc-label {
+  margin-bottom: 14px;
+}
+.hc-jobs button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  gap: 8px 18px;
+  width: 100%;
+  padding: 17px 18px;
+  align-items: center;
+  background: #f6fafc;
+  color: var(--ink);
+  transition: background-color 200ms;
+}
+.hc-jobs button:first-of-type {
+  border-radius: var(--r) var(--r) 0 0;
+}
+.hc-jobs button:last-of-type {
+  border-radius: 0 0 var(--r) var(--r);
+}
+.hc-jobs button + button {
+  border-top: 1px solid #d5e0e8;
+}
+.hc-jobs strong {
+  font-weight: 590;
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+.hc-jobs span {
+  font-size: 13px;
+  color: #425870;
+}
+.hc-jobs button:hover {
+  background: #daeefe;
+}
+.hc-jobs svg {
+  width: 17px;
+}
+
+/* Contact */
+#contact .hc {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr minmax(360px, 520px);
+  gap: 5vw;
+  align-content: center;
+  padding-bottom: 100px;
+}
+#contact .hc::before {
+  background:
+    linear-gradient(170deg, #0047838c, transparent 65%),
+    linear-gradient(0deg, #002f5abb, transparent 30%);
+}
+.hc-contact-copy {
+  max-width: 400px;
+}
+.hc-contact-copy dl {
+  margin-top: 1.75em;
+  font-size: 14px;
+}
+.hc-contact-copy dl div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 12px 0;
+}
+.hc-contact-copy dl div + div {
+  border-top: 1px solid #ffffff80;
+}
+.hc-contact-copy dt {
+  font-weight: 600;
+}
+.hc-message {
+  padding: clamp(22px, 2.35vw, 36px);
+  border-radius: calc(var(--r) * 1.5);
+  background: #0767bb7a;
+  border: 1px solid #ffffffd1;
+  box-shadow: inset 0 0 52px #bdefff50;
+  backdrop-filter: blur(18px);
+}
+.hc-message form,
+.hc-estimate {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85em;
+}
+.hc-message form > :not(input),
+.hc-estimate > :is(button, div) {
+  grid-column: 1 / -1;
+}
+.hc-message h3 {
+  margin-bottom: 0.35em;
+}
+.hc-message input,
+.hc-message textarea,
+.hc-message select,
+.hc-estimate input,
+.hc-estimate select {
+  display: block;
+  font: inherit;
+  font-size: 14px;
+  background: #ffffff14;
+  color: white;
+  border: 1px solid #ffffffa6;
+  width: 100%;
+  padding: 0.8em 1em;
+  border-radius: 10px;
+}
+.hc-message option {
+  background: white;
+  color: var(--ink);
+}
+.hc-message :is(input, textarea)::placeholder {
+  color: white;
+  opacity: 1;
+}
+.hc-message textarea {
+  height: clamp(96px, 13svh, 144px);
+  resize: vertical;
+}
+.hc-message .hc-pill {
+  padding: 0.92em 1.45em;
+  font-size: 1em;
+}
+.hc-message .hc-pill:disabled {
+  opacity: 0.8;
+  cursor: progress;
+}
+.hc-message .hc-pill svg {
+  background: transparent;
+  color: inherit;
+  width: 1.18em;
+  height: 1.18em;
+  padding: 0;
+  transform: rotate(45deg);
+}
+.hc-message p {
+  margin: 1.4em 0;
+}
+.hc footer {
+  position: absolute;
+  bottom: 3svh;
+  inset-inline: var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: 12px;
+}
+.hc footer a {
+  white-space: nowrap;
+  color: inherit;
+  padding-block: 0.9em;
+}
+.hc footer a:hover {
+  text-decoration: underline;
+}
+
+/* Service, quote and vacancy details */
+body:has(.hc-modal[open]) {
+  overflow: hidden;
+}
+.hc-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: none;
+  padding: 0;
+  border-radius: 26px;
+  max-height: 92dvh;
+  background: #f6faff;
+  color: var(--ink);
+  width: min(92vw, 560px);
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+}
+.hc-modal::backdrop {
+  background: #0017358f;
+  backdrop-filter: blur(8px);
+}
+.hc-modal > div {
+  padding: clamp(22px, 4vw, 40px);
+}
+.hc-modal .hc-label {
+  margin-right: 34px;
+  font-size: 11px;
+  color: #0067bc;
+}
+.hc-modal h3 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin-block: 0.35em;
+}
+.hc-modal p:not(.hc-label) {
+  margin: 1em 0 1.4em;
+  color: #3a526a;
+}
+.hc-modal .hc-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border-radius: 50%;
+  font-size: 24px;
+  text-align: center;
+  background: #e3eefc;
+  width: 42px;
+  height: 42px;
+}
+.hc-modal .hc-close:hover {
+  background: #bcdefd;
+}
+.hc-modal .hc-pill {
+  background: #0069c4;
+  color: white;
+  font-size: 16px;
+}
+.hc-modal .hc-pill svg {
+  background: transparent;
+}
+.hc-estimate {
+  font-weight: 550;
+  font-size: 14px;
+}
+.hc-estimate input,
+.hc-estimate select {
+  margin-top: 0.5em;
+  color: var(--ink);
+  background: white;
+  border-color: #b6c8df;
+  border-radius: 12px;
+  padding: 0.76em 0.45em;
+  font-size: 16px;
+  font-weight: 430;
+}
+.hc-estimate .hc-pill {
+  margin-top: 0.5em;
+}
+.hc-estimate [role='status'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9em;
+}
+.hc-estimate [role='status'] strong {
+  font-size: 1.4em;
+}
+.hc-estimate a {
+  color: #0065ad;
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+}
+.hc-estimate a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1030px) {
+  .hc-offers,
+  .hc-industries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hc-offers button {
+    aspect-ratio: 1.94;
+  }
+  .hc-custom p {
+    display: none;
+  }
+  #solutions .hc-bg {
+    object-position: 58% center;
+  }
+  #solutions .hc::before {
+    background:
+      linear-gradient(90deg, #003665ce, transparent 70%),
+      linear-gradient(transparent 52%, #022c55ee 80%);
+  }
+  .hc-industries button {
+    padding: 14px;
+  }
+  .hc-industries button:nth-child(3) {
+    border-left: 0;
+  }
+  .hc-industries button:nth-child(n + 3) {
+    border-top: 1px solid #ffffff75;
+  }
+  .hc-jobs {
+    width: min(59%, 450px);
+  }
+  #contact .hc {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .hc-message input {
+    grid-column: 1/-1;
+  }
+  .hc-contact-copy dl div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  #careers .hc-bg {
+    object-position: 68% center;
+  }
+  #contact .hc-bg {
+    object-position: 20% center;
+  }
+}
+@media (max-width: 700px) {
+  #services .hc::before {
+    background: linear-gradient(#003c78aa, #005faa66 47%, #00386acc 77%);
+  }
+  #contact .hc-bg {
+    object-position: 18% center;
+  }
+
+  .scene.hc {
+    padding: calc(var(--header) + 18px) var(--edge) 42px;
+    --r: 12px;
+  }
+  .hc h2 {
+    font-size: clamp(30px, 8.3vw, 40px);
+  }
+  .hc h3 {
+    font-size: 20px;
+  }
+  .hc-copy,
+  #solutions .hc-copy {
+    max-width: 100%;
+    margin-block: 0;
+  }
+  .hc-copy .hc-pill {
+    margin-top: 16px;
+  }
+  .hc-intro {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .hc-intro p {
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+  }
+  .hc-offers button {
+    aspect-ratio: 1.2;
+    padding: 11px;
+  }
+  .hc-offers strong {
+    font-size: 14px;
+  }
+  .hc-offers svg {
+    width: 14px;
+    height: 15px;
+  }
+  .hc-extras {
+    display: block;
+    width: 100%;
+  }
+  .hc-extras button {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .hc-extras button + button {
+    border-top: 1px solid #ffffff55;
+  }
+  .hc-custom {
+    padding: 12px;
+    gap: 8px;
+  }
+  .hc-custom h3 {
+    font-size: 16px;
+    max-width: 8em;
+  }
+  .hc-custom .hc-pill {
+    white-space: nowrap;
+    font-size: 13px;
+    padding-left: 12px;
+    gap: 10px;
+  }
+  #solutions .hc {
+    gap: clamp(186px, 55vw, 270px);
+  }
+  #solutions .hc-bg {
+    top: 28%;
+    height: 54%;
+    object-position: 93% center;
+    mask-image: linear-gradient(transparent, black 21%, black 70%, transparent);
+  }
+  #solutions .hc::before {
+    background: linear-gradient(#00366577, transparent 58%, #002d56 82%);
+  }
+  #solutions h2 {
+    max-width: none;
+  }
+  #solutions .hc-copy p:not(.hc-label) {
+    max-width: 22em;
+  }
+  .hc-industries button {
+    padding: 12px 8px;
+    row-gap: 5px;
+    align-items: start;
+  }
+  .hc-industries span {
+    max-width: 7em;
+  }
+  .hc-industries small {
+    grid-column: 1/-1;
+    font-size: 12px;
+  }
+  .hc-industries svg {
+    grid-area: 1/2;
+    width: 14px;
+  }
+  #about .hc {
+    justify-content: space-between;
+  }
+  #about .hc-copy {
+    margin-bottom: 0;
+  }
+  #about .hc-bg {
+    object-position: 66% bottom;
+  }
+  #about .hc::before {
+    background: linear-gradient(
+      #00427cbb,
+      #00427c66 55%,
+      transparent 73%,
+      #001f38d1
+    );
+  }
+  .hc-stats span {
+    padding-inline: 4vw;
+  }
+  .hc-stats b {
+    font-size: 24px;
+  }
+  #careers .hc {
+    justify-content: space-between;
+    gap: clamp(154px, 43vw, 274px);
+  }
+  #careers .hc-bg {
+    height: 59%;
+    top: 19%;
+    object-position: 86% center;
+    mask-image: linear-gradient(transparent, black 21%, black 78%, transparent);
+  }
+  #careers .hc::before {
+    background: linear-gradient(#004781aa, transparent 44%, #003463d9 73%);
+  }
+  #careers .hc-copy p:not(.hc-label) {
+    max-width: 17em;
+  }
+  .hc-jobs {
+    width: 100%;
+    margin-top: 0;
+  }
+  .hc-jobs button {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+    padding-block: 12px;
+  }
+  .hc-jobs svg {
+    grid-area: 1/2 / span 2;
+  }
+  #contact .hc {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-bottom: 20px;
+  }
+  .hc-contact-copy dl {
+    margin-top: 13px;
+    font-size: 13px;
+  }
+  .hc-contact-copy dl div {
+    grid-template-columns: 1fr auto;
+    padding-block: 7px;
+  }
+  .hc-message {
+    padding: 17px;
+  }
+  .hc-message form {
+    gap: 10px;
+  }
+  .hc-message textarea {
+    height: 86px;
+  }
+  .hc-message :is(input, textarea, select) {
+    font-size: 16px;
+    padding: 0.65em;
+  }
+  .hc footer {
+    position: static;
+    font-size: 11px;
+  }
+}
+@media (max-width: 375px) {
+  .hc-estimate {
+    grid-template-columns: 1fr;
+  }
+  .hc-custom h3 {
+    display: none;
+  }
+  .hc-custom .hc-pill {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc *,
+  .hc-modal * {
+    transition: none !important;
+  }
+}
